@@ -1,0 +1,51 @@
+{
+  "name": "star-language",
+  "displayName": "Star Language",
+  "publisher": "JoseDavidCarranzaAngarita",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/josedavd-07/Star-Language.git"
+  },
+  "description": "Professional syntax highlighting and project tools for the Star Language",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "star",
+        "aliases": [
+          "Star",
+          "star"
+        ],
+        "extensions": [
+          ".st",
+          ".starproj"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icon.png",
+          "dark": "./icon.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "star",
+        "scopeName": "source.star",
+        "path": "./syntaxes/star.tmLanguage.json"
+      }
+    ],
+    "configurationDefaults": {
+      "[star]": {
+        "editor.fontFamily": "'SF Mono', monospace",
+        "editor.fontWeight": "normal"
+      }
+    }
+  }
+}

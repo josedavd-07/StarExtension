@@ -1,0 +1,93 @@
+{
+    "$schema": "https://raw.githubusercontent.com/josedavd-07/Star-Language/main/StarExtension/syntaxes/star.tmLanguage.json",
+    "name": "Star",
+    "patterns": [
+        {
+            "include": "#keywords"
+        },
+        {
+            "include": "#types"
+        },
+        {
+            "include": "#strings"
+        },
+        {
+            "include": "#comments"
+        },
+        {
+            "include": "#classes"
+        },
+        {
+            "include": "#functions"
+        },
+        {
+            "include": "#numbers"
+        }
+    ],
+    "repository": {
+        "keywords": {
+            "patterns": [
+                {
+                    "name": "keyword.control.star",
+                    "match": "\\b(When|ElseWhen|Otherwise|Orbit|While|SpinWhile|Explore|in|return|Emit|EmitLn|Log|Read|StarFunction|Constellation|StarName|new|this)\\b"
+                },
+                {
+                    "name": "storage.modifier.star",
+                    "match": "\\b(Public|Private|Protected|Static)\\b"
+                },
+                {
+                    "name": "keyword.other.star",
+                    "match": "\\b(true|false)\\b"
+                }
+            ]
+        },
+        "types": {
+            "patterns": [
+                {
+                    "name": "storage.type.star",
+                    "match": "\\b(Int|String|Bool|Double|Float|Char|Nova|Object|Galaxy)\\b"
+                }
+            ]
+        },
+        "strings": {
+            "name": "string.quoted.double.star",
+            "begin": "\"",
+            "end": "\"",
+            "patterns": [
+                {
+                    "name": "constant.character.escape.star",
+                    "match": "\\\\."
+                }
+            ]
+        },
+        "comments": {
+            "name": "comment.line.double-slash.star",
+            "begin": "//",
+            "end": "$"
+        },
+        "classes": {
+            "match": "\\b(Constellation|Galaxy)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+            "captures": {
+                "1": {
+                    "name": "keyword.control.star"
+                },
+                "2": {
+                    "name": "entity.name.type.class.star"
+                }
+            }
+        },
+        "functions": {
+            "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*\\(",
+            "captures": {
+                "1": {
+                    "name": "entity.name.function.star"
+                }
+            }
+        },
+        "numbers": {
+            "name": "constant.numeric.star",
+            "match": "\\b\\d+(\\.\\d+)?\\b"
+        }
+    },
+    "scopeName": "source.star"
+}

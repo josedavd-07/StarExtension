@@ -1,0 +1,8 @@
+# Force GitHub to recognize .star and .st files as Star Language
+*.star linguist-language=Star
+*.st linguist-language=Star
+
+# Specific assets vendored
+node_modules/ linguist-vendored
+out/ linguist-vendored
+*.json linguist-vendored
