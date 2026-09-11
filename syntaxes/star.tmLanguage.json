@@ -1,5 +1,5 @@
 {
-    "$schema": "https://raw.githubusercontent.com/josedavd-07/Star-Language/main/StarExtension/syntaxes/star.tmLanguage.json",
+    "$schema": "https://raw.githubusercontent.com/Moon-TechnologiesCO/StarStudio/main/syntaxes/star.tmLanguage.json",
     "name": "Star",
     "patterns": [
         {
@@ -29,11 +29,11 @@
             "patterns": [
                 {
                     "name": "keyword.control.star",
-                    "match": "\\b(When|ElseWhen|Otherwise|Orbit|While|SpinWhile|Explore|in|return|Emit|EmitLn|Log|Read|StarFunction|Constellation|StarName|new|this)\\b"
+                    "match": "\\b(When|ElseWhen|Otherwise|Orbit|While|SpinWhile|Explore|in|return|Emit|EmitLn|Log|StarFunction|Constellation|StarName|new|this|Property)\\b"
                 },
                 {
                     "name": "storage.modifier.star",
-                    "match": "\\b(Public|Private|Protected|Static)\\b"
+                    "match": "\\b(Public|Private|Protected|Static|Read)\\b"
                 },
                 {
                     "name": "keyword.other.star",

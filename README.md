@@ -1,12 +1,13 @@
-# Star Language for VS Code 🌟
+# Star Studio for VS Code 🌟
 
-Professional support for the **Star Language**. This extension provides syntax highlighting, project tools, and a premium visual identity for your galactic coding adventures.
+Official VS Code support for **Star**. The compiler and language implementation live in [StarLang](https://github.com/Moon-TechnologiesCO/StarLang); this repository contains the editor extension.
 
 ## Features
 
-- **Syntax Highlighting**: Refined visual identity with **bold functions/classes** and *italic keywords*.
-- **Project Support**: Full recognition of `.starproj` files with unique icons.
-- **Fast Experience**: Optimized for the latest Star Compiler (v2.0).
+- **Syntax and semantic highlighting**: Recognizes Star keywords, types, `Constellation`, `StarFunction`, `Property`, `Read`, comments, strings, and numbers.
+- **Live diagnostics**: Detects unmatched blocks and malformed `Read Property` declarations while typing.
+- **Project commands**: Create console, web, and desktop projects, then build or run them from the Command Palette.
+- **Star Nebula theme**: A dark space theme activates once on the extension's first run; it can be changed normally in VS Code afterward.
 
 ## Visual Identity (Automatic) 🌟
 
@@ -17,16 +18,31 @@ The extension automatically configures **SF Mono** as the default font for Star 
 
 ## Installation
 
-This extension is intended to be installed via the Visual Studio Code Marketplace or by installing the provided `.vsix` file.
+This extension can be installed via the Visual Studio Code Marketplace or from a locally generated `.vsix` file.
 
 1. Open VS Code.
 2. Go to the Extensions view (`Ctrl+Shift+X`).
 3. Click on the three dots (...) and select **Install from VSIX...**.
-4. Select the `star-language.vsix` file.
+4. Select the generated `star-language-1.1.0.vsix` file.
+
+### Build a VSIX
+
+Requires Node.js 20 or newer. From this repository run:
+
+```bash
+npm run package
+```
+
+The command creates a `.vsix` file ready to install or publish.
 
 ## Galactic Project Structure
 
-When you create a new project using `star new`, this extension will automatically recognize your Constellations and Galaxies, granting them a special visual status in your workspace.
+When you create a project with `star new console`, `star new web`, or `star new desktop`, the extension recognizes `.starproj` and `.st` files. Configure `starStudio.compilerPath` if `star` is not already in your terminal PATH.
 
 ---
+## Related repositories
+
+- [StarLang](https://github.com/Moon-TechnologiesCO/StarLang) — compiler and language implementation.
+- [StarStudio](https://github.com/Moon-TechnologiesCO/StarStudio) — this VS Code extension.
+
 *May your code shine as bright as a supernova.*

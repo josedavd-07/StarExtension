@@ -1,20 +1,30 @@
 {
   "name": "star-language",
-  "displayName": "Star Language",
+  "displayName": "Star Studio",
   "publisher": "JoseDavidCarranzaAngarita",
   "repository": {
     "type": "git",
-    "url": "https://github.com/josedavd-07/Star-Language.git"
+    "url": "https://github.com/Moon-TechnologiesCO/StarStudio.git"
   },
-  "description": "Professional syntax highlighting and project tools for the Star Language",
-  "version": "1.0.0",
+  "homepage": "https://github.com/Moon-TechnologiesCO/StarStudio#readme",
+  "bugs": {
+    "url": "https://github.com/Moon-TechnologiesCO/StarStudio/issues"
+  },
+  "description": "Official VS Code tools, syntax support, diagnostics, and theme for Star",
+  "version": "1.1.0",
   "icon": "icon.png",
   "engines": {
-    "vscode": "^1.74.0"
+    "vscode": "^1.85.0"
   },
   "categories": [
     "Programming Languages"
   ],
+  "keywords": ["star", "starlang", "moon-technologies", "programming-language"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished", "onLanguage:star"],
+  "scripts": {
+    "package": "npx @vscode/vsce@latest package"
+  },
   "contributes": {
     "languages": [
       {
@@ -41,6 +51,35 @@
         "path": "./syntaxes/star.tmLanguage.json"
       }
     ],
+    "themes": [
+      {
+        "label": "Star Nebula",
+        "uiTheme": "vs-dark",
+        "path": "./themes/star-nebula-color-theme.json"
+      }
+    ],
+    "commands": [
+      { "command": "starStudio.newConsole", "title": "Star: New Console Project" },
+      { "command": "starStudio.newWeb", "title": "Star: New Web Project" },
+      { "command": "starStudio.newDesktop", "title": "Star: New Desktop Project" },
+      { "command": "starStudio.build", "title": "Star: Build Project" },
+      { "command": "starStudio.run", "title": "Star: Run Project" }
+    ],
+    "configuration": {
+      "title": "Star Studio",
+      "properties": {
+        "starStudio.compilerPath": {
+          "type": "string",
+          "default": "star",
+          "description": "Star compiler command or absolute path to StarCompiler.dll."
+        },
+        "starStudio.applyThemeOnFirstRun": {
+          "type": "boolean",
+          "default": true,
+          "description": "Apply the Star Nebula theme once when Star Studio first activates."
+        }
+      }
+    },
     "configurationDefaults": {
       "[star]": {
         "editor.fontFamily": "'SF Mono', monospace",
